@@ -1,90 +1,45 @@
 #include <bits/stdc++.h>
 using namespace std;
-
-// DSU with rollbacks (dynamic connectivity / tree DFS). O(log n) per op.
-
 #define vec vector
-#define all(v) v.begin(), v.end()
 #define pb push_back
 
-struct DSU {
-    vec<int> p, siz;
-    int cnt;
+// Rollback DSU (union by size, no path compression): unite O(log n), rollback undoes to a snapshot.
+// Named RollbackDSU to avoid clashing with the union-find DSU in dsu.cpp.
+// The SegTree below answers offline "edge active on [l,r)" queries: ans[t] = #successful merges at time t.
+struct RollbackDSU {
+    vec<int> p, sz;
     vec<pair<int*, int>> hist;
- 
-    DSU(int n) : p(n), siz(n, 1), cnt(0) {
-        iota(all(p), 0);
+    int cnt = 0;                       // # successful merges
+    RollbackDSU(int n) : p(n), sz(n, 1) { iota(p.begin(), p.end(), 0); }
+    int get(int x) { return p[x] == x ? x : get(p[x]); }
+    void unite(int a, int b) {
+        a = get(a), b = get(b);
+        if (a == b) return;
+        if (sz[a] < sz[b]) swap(a, b);
+        hist.pb({&cnt, cnt}); hist.pb({&sz[a], sz[a]}); hist.pb({&p[b], p[b]});
+        cnt++, sz[a] += sz[b], p[b] = a;
     }
- 
-    int get(int x) {
-        return p[x] == x ? x : get(p[x]);
-    }
- 
-    void unite(int x, int y) {
-        x = get(x); y = get(y);
-        if (x == y) return;
-        if (siz[x] < siz[y]) swap(x, y);
- 
-        hist.pb({&cnt, cnt});
-        hist.pb({&siz[x], siz[x]});
-        hist.pb({&p[y], p[y]});
- 
-        cnt++;
-        siz[x] += siz[y];
-        p[y] = x;
-    }
- 
-    int snap() { return hist.size(); }
- 
-    void rollback(int s) {
-        while ((int)hist.size() > s) {
-            *hist.back().first = hist.back().second;
-            hist.pop_back();
-        }
-    }
+    int snap() { return (int)hist.size(); }
+    void rollback(int s) { while ((int)hist.size() > s) *hist.back().first = hist.back().second, hist.pop_back(); }
 };
- 
-struct Query {
-    int u, v;
-};
- 
+
 struct SegTree {
     int n;
-    vec<vec<Query>> t;
- 
+    vec<vec<pair<int, int>>> t;
     SegTree(int n) : n(n), t(4 * n) {}
- 
-    void add(int ql, int qr, Query q, int v, int l, int r) {
-        if (qr <= l || r <= ql) return;
-        if (ql <= l && r <= qr) {
-            t[v].pb(q);
-            return;
-        }
-        int m = (l + r) / 2;
-        add(ql, qr, q, v * 2, l, m);
-        add(ql, qr, q, v * 2 + 1, m, r);
+    void add(int l, int r, pair<int, int> e) { add(l, r, e, 1, 0, n); }
+    void add(int l, int r, pair<int, int> e, int v, int L, int R) {
+        if (r <= L || R <= l) return;
+        if (l <= L && R <= r) { t[v].pb(e); return; }
+        int M = (L + R) / 2;
+        add(l, r, e, 2 * v, L, M); add(l, r, e, 2 * v + 1, M, R);
     }
- 
-    void add(int l, int r, Query q) {
-        add(l, r, q, 1, 0, n);
-    }
- 
-    void dfs(int v, int l, int r, DSU &dsu, vec<int> &ans) {
+    void dfs(RollbackDSU& dsu, vec<int>& ans) { dfs(dsu, ans, 1, 0, n); }
+    void dfs(RollbackDSU& dsu, vec<int>& ans, int v, int L, int R) {
         int s = dsu.snap();
-        for (auto [u, w] : t[v]) dsu.unite(u, w);
- 
-        if (l + 1 == r) {
-            ans[l] = dsu.cnt;
-        } else {
-            int m = (l + r) / 2;
-            dfs(v * 2, l, m, dsu, ans);
-            dfs(v * 2 + 1, m, r, dsu, ans);
-        }
- 
+        for (auto [a, b] : t[v]) dsu.unite(a, b);
+        if (L + 1 == R) ans[L] = dsu.cnt;
+        else { int M = (L + R) / 2; dfs(dsu, ans, 2 * v, L, M); dfs(dsu, ans, 2 * v + 1, M, R); }
         dsu.rollback(s);
-    }
- 
-    void dfs(DSU &dsu, vec<int> &ans) {
-        dfs(1, 0, n, dsu, ans);
     }
 };

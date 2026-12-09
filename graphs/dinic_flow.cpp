@@ -4,6 +4,7 @@ using ll = long long;
 const ll INF = 4e18;
 
 // Dinic's max flow. 0-indexed vertices.
+// Complexity: O(V^2 E) in general; O(E sqrt(V)) for unit-capacity networks (e.g. bipartite matching).
 // Used for: max flow, min cut, max bipartite matching, max independent set in bipartite graphs.
 // Idea: https://cp-algorithms.com/graph/dinic.html
 struct Dinic {

@@ -2,7 +2,7 @@
 using namespace std;
 using ll = long long;
 
-// AHU tree hashing: rooted trees (u, p) are isomorphic iff their hashes are equal.
+// AHU tree hashing: rooted trees (u, p) are isomorphic iff their hashes are equal. O(n log n).
 map<vector<int>, int> mp;
 vector<vector<int>> g;
 

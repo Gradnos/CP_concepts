@@ -3,6 +3,7 @@
 #include <algorithm>
 using namespace std;
 #define ll long long
+// Polynomial rolling hash: O(n) precompute, O(1) per substring hash.
 
 struct StringHash {
     int base = 255;

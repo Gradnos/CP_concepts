@@ -2,7 +2,7 @@
 #define pb push_back
 using namespace std;
 
-// Li Chao tree (max) with rollback. Domain is whatever [acl, acr] you pass (root ac=1).
+// Li Chao tree (max) with rollback. Domain is whatever [acl, acr] you pass (root ac=1). O(log n) per op.
 // add() opens a new history frame; rollback() undoes the most recent add().
 //
 // usage (domain x in [0, n]):

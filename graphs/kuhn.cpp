@@ -1,7 +1,7 @@
 #include <vector>
 using namespace std;
 
-// Kuhn bipartite matching. g[v] = neighbors of left vertex v; k = #right vertices.
+// Kuhn bipartite matching. g[v] = neighbors of left vertex v; k = #right vertices. O(V * E).
 vector<int> mt, it;
 bool tryKuhn(int v, const vector<vector<int>>& g, int cit) {
     if (it[v] == cit) return false;

@@ -1,7 +1,7 @@
 #include <vector>
 using namespace std;
 
-// Linear sieve: lp[i] = smallest prime factor of i, pr = list of primes <= N.
+// Linear sieve: lp[i] = smallest prime factor of i, pr = list of primes <= N. O(n).
 void linearSieve(int N, vector<int>& lp, vector<int>& pr) {
     lp.assign(N + 1, 0);
     pr.clear();

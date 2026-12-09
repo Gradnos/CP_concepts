@@ -3,7 +3,8 @@
 #include <climits>
 using namespace std;
 
-// Iterative segment tree, 0-indexed, range queries [l, r). T needs operator+
+// Iterative segment tree, 0-indexed, range queries [l, r). O(log n) per op, O(n) build.
+// T needs operator+
 // and a default value equal to the identity (e.g. 0 for sum, -inf for max).
 template<class T> struct segtree {
     int n, size, log;

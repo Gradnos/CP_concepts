@@ -3,6 +3,7 @@
 using namespace std;
 
 
+// Binary (mod 2) linear basis. O(n * m / 64) build.
 const int MAXB = 500;
 struct gauss {
     vector<bitset<MAXB>> basis;

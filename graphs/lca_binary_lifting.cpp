@@ -2,6 +2,7 @@
 using namespace std;
 using ll = long long;
 
+// Binary-lifting LCA. O(n log n) build, O(log n) per query.
 struct LCA {
     int n, L, timer;
     vector<vector<int>> g, up;

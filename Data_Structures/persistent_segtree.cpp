@@ -1,7 +1,7 @@
 #include <vector>
 using namespace std;
 
-// Persistent segment tree: point update + range sum, keeps every version.
+// Persistent segment tree: point update + range sum, keeps every version. O(log n) per op.
 // 0-indexed positions. node 0 = null. root[version] = root node index.
 //
 // usage:

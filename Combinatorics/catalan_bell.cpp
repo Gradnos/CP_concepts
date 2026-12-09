@@ -1,7 +1,7 @@
 #include "comb_default.h"
 using namespace std;
 
-// Catalan numbers: C_n = C(2n, n) / (n + 1). Requires initFact().
+// Catalan numbers: C_n = C(2n, n) / (n + 1). Requires initFact(). O(1) after initFact().
 mint catalan(ll n) {
     return C(2 * n, n) / mint(n + 1);
 }

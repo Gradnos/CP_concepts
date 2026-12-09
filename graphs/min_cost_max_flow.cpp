@@ -3,6 +3,7 @@ using namespace std;
 using ll = long long;
 
 // Min-cost max-flow (successive shortest paths with potentials). No negative cycles.
+// Complexity: O(F * E log V), where F = max flow.
 struct MCMF {
     struct Edge { int to; ll flo, cap, cost; };
     int n;

@@ -2,7 +2,7 @@
 using namespace std;
 using ll = long long;
 
-// Returns all bridges of an undirected graph (multi-edges allowed).
+// Returns all bridges of an undirected graph (multi-edges allowed). O(V + E).
 vector<pair<int,int>> bridges;
 vector<vector<int>> adj;
 vector<int> tin, low;

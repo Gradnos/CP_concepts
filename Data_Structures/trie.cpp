@@ -1,7 +1,7 @@
 #include <vector>
 using namespace std;
 
-// Binary trie (B bits). Caller creates the root: T.pb(node()); then add(x, 0, id).
+// Binary trie (B bits). Caller creates the root: T.pb(node()); then add(x, 0, id). O(B) per op.
 int B = 30;
 struct node {
     int nxt[2] = {-1, -1};

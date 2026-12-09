@@ -1,3 +1,4 @@
+// Gaussian elimination over a field. O(n * m^2) for an n x m system.
 // usage:
 //   vector<vector<int>> a(n, vector<int>(m + 1));
 //   ... fill coefficients a[i][j] and RHS a[i][m] ...

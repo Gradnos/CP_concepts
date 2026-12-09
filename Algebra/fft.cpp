@@ -1,4 +1,4 @@
-// NTT (Number-Theoretic Transform) mod 998244353: exact polynomial multiplication.
+// NTT (Number-Theoretic Transform) mod 998244353: exact polynomial multiplication. O(n log n).
 // multiply(a, b) returns the convolution of a and b mod 998244353 (no rounding error).
 #include <bits/stdc++.h>
 using namespace std;

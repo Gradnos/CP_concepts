@@ -2,6 +2,7 @@
 using namespace std;
 using ll = long long;
 
+// Centroid decomposition. O(n log n) total.
 struct Centroid {
     int n;
     vector<vector<int>> g;

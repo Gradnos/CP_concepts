@@ -2,6 +2,7 @@
 using namespace std;
 
 
+// Adaptive Simpson integration (iterations depend on the function).
 double eps = 1e-8;
 
 // function of integration

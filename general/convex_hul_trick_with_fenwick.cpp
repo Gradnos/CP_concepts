@@ -2,7 +2,7 @@
 using namespace std;
 using ll = long long;
 
-// Min convex hull trick: lines y = m*x + b, added in non-increasing slope m.
+// Min convex hull trick: lines y = m*x + b, added in non-increasing slope m. O(log n) per op.
 // query(x) returns min over added lines at x (binary search; any x order).
 struct Line { ll m, b; ll eval(ll x) const { return m * x + b; } };
 

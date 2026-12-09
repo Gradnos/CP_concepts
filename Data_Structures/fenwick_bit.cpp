@@ -1,7 +1,7 @@
 #include <vector>
 using namespace std;
 
-// Fenwick tree: point add + prefix sum. 1-indexed positions.
+// Fenwick tree: point add + prefix sum. 1-indexed positions. O(log n) per op.
 template<typename T>
 struct FEN {
     int n;

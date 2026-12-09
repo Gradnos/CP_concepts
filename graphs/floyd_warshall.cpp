@@ -3,7 +3,7 @@ using namespace std;
 using ll = long long;
 const ll INF = 4e18;
 
-// All-pairs shortest paths. dist: n x n, INF for missing edges, 0 on diagonal.
+// All-pairs shortest paths. dist: n x n, INF for missing edges, 0 on diagonal. O(V^3).
 // Handles negative edges (assuming no negative cycles).
 void floydWarshall(vector<vector<ll>>& dist) {
     int n = (int)dist.size();

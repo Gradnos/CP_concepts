@@ -1,3 +1,4 @@
+// Extended Euclidean: solves ax + by = gcd(a,b). O(log min(a,b)).
 int gcd(int a, int b, int& x, int& y) {
     if (b == 0) {
         x = 1;

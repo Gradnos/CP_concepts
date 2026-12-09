@@ -2,7 +2,7 @@
 #include <string>
 using namespace std;
 
-// odd-palindrome radii (Manacher): d[i] = radius of the longest palindrome
+// odd-palindrome radii (Manacher): d[i] = radius of the longest palindrome. O(n).
 // centered at i (spans [i-d[i]+1, i+d[i]-1], length 2*d[i]-1).
 vector<int> manacher_odd(string s) {
     int n = (int)s.size();

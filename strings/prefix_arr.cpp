@@ -2,7 +2,7 @@
 #include <string>
 using namespace std;
 
-// pi[i] = length of the longest proper prefix of s[0..i] that is also a suffix.
+// pi[i] = length of the longest proper prefix of s[0..i] that is also a suffix. O(n).
 vector<int> prefix_function(string s) {
     int n = (int)s.size();
     vector<int> pi(n);

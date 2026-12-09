@@ -89,7 +89,7 @@ P polygonCenter(const vector<P>& v) {   // centroid of a polygon
 }
 
 // ---------------- convex hull ----------------
-// include_collinear = true keeps points on hull edges too.
+// include_collinear = true keeps points on hull edges too. O(n log n).
 vector<P> convexHull(vector<P> p, bool include_collinear = false) {
     sort(p.begin(), p.end());
     p.erase(unique(p.begin(), p.end()), p.end());

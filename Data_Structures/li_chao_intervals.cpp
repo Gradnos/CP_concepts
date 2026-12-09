@@ -1,7 +1,7 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-// T should be a numeric type like long long, double, long double.
+// T should be a numeric type like long long, double, long double. O(log^2 n) interval insert, O(log n) query.
 // This is a MAX Li Chao tree: get(x) returns the maximum y among inserted lines.
 //
 // usage:

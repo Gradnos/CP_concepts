@@ -2,6 +2,7 @@
 #include <numeric>
 using namespace std;
 
+// Disjoint set union (union by size + path halving). ~O(alpha(n)) per op.
 struct DSU {
     vector<int> f, siz;
     DSU(int n) : f(n), siz(n, 1) { iota(f.begin(), f.end(), 0); }

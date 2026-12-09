@@ -1,6 +1,8 @@
 #include <bits/stdc++.h>
 using namespace std;
 
+// DSU with rollbacks (dynamic connectivity / tree DFS). O(log n) per op.
+
 #define vec vector
 #define all(v) v.begin(), v.end()
 #define pb push_back

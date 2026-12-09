@@ -4,6 +4,7 @@ using namespace std;
 #define vec vector
 #define pb push_back
 #define sz(v) (ll)v.size()
+// Eulerian trail / circuit (directed + undirected). O(V + E).
 #define all(v) v.begin(), v.end()
 #define fr(i,n) for(int i = 0; i < n; i++)
 

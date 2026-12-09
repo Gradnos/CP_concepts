@@ -3,7 +3,7 @@
 using namespace std;
 
 
-//  Description: Segment tree with ability to add or set values of large intervals, and compute max of intervals.
+//  Lazy sparse segtree: range add/set + range max on large intervals. O(log n) per op.
 // * Usage: Node* tr = new Node(v, 0, sz(v));
 const int inf = 1e9;
 struct Node {

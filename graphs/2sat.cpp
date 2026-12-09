@@ -1,7 +1,7 @@
 #include <vector>
 using namespace std;
 
-// 2-SAT (Kosaraju). The formula is a conjunction of clauses of the form (a OR b).
+// 2-SAT (Kosaraju). The formula is a conjunction of clauses of the form (a OR b). O(V + E).
 //   clause ( x OR  y) -> addOr(x, 0, y, 0)
 //   clause ( x OR !y) -> addOr(x, 0, y, 1)
 //   clause (!x OR  y) -> addOr(x, 1, y, 0)

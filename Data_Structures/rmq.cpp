@@ -1,6 +1,7 @@
 #include <vector>
 using namespace std;
 
+// Static RMQ (sparse table). O(n log n) build, O(1) query.
 struct RMQ {
     int n;
     vector<vector<int>> st;

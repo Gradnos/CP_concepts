@@ -2,7 +2,7 @@
 #include <string>
 using namespace std;
 
-// z[i] = length of the longest common prefix of s and s[i..].
+// z[i] = length of the longest common prefix of s and s[i..]. O(n).
 vector<int> z_function(string s) {
     int n = (int)s.size();
     vector<int> z(n);

@@ -3,7 +3,7 @@
 using namespace std;
 using ll = long long;
 
-// Tarjan SCC. Returns components (each a list of vertices).
+// Tarjan SCC. Returns components (each a list of vertices). O(V + E).
 vector<vector<int>> tarjan(const vector<vector<int>>& g) {
     int n = (int)g.size(), cnt = 0;
     vector<int> id(n, -1), low(n, -1);

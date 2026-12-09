@@ -10,6 +10,7 @@ using namespace std;
 
 /**
  * Description: Builds suffix array for a string.
+ * Time: O(n log n)
  * \texttt{sa[i]} is the starting index of the suffix which
  * is $i$'th in the sorted suffix array.
  * The returned vector is of size $n+1$, and \texttt{sa[0] = n}.
